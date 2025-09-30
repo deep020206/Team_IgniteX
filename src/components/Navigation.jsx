@@ -106,9 +106,26 @@ export default function Navigation() {
       </div>
 
       {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden mt-2 bg-gray-900/95 backdrop-blur-lg rounded-2xl border border-white/20 overflow-hidden">
-          <div className="px-4 py-3 space-y-1">
+      <div 
+        className={`fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        onClick={() => setIsMobileMenuOpen(false)}
+      >
+        <div 
+          className={`fixed top-20 left-4 right-4 bg-gray-900/95 backdrop-blur-lg rounded-2xl border border-white/20 overflow-hidden transform transition-all duration-300 ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-8 opacity-0'}`}
+          onClick={e => e.stopPropagation()}
+        >
+          {/* Mobile Menu Header */}
+          <div className="flex items-center justify-between p-4 border-b border-white/10">
+            <h2 className="text-lg font-semibold text-white">Menu</h2>
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <X size={20} />
+            </button>
+          </div>
+          
+          <div className="px-4 py-3 space-y-1 max-h-[calc(100vh-180px)] overflow-y-auto">
             {navItems.map(item => (
               <NavLink
                 key={item.path}
@@ -117,15 +134,15 @@ export default function Navigation() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 border-2 ${
                     isActive
-                      ? 'bg-gradient-to-r from-cyan-500/30 to-blue-500/30 text-gray-900 shadow-lg shadow-cyan-500/40 border-cyan-400 backdrop-blur-sm font-semibold'
-                      : 'text-white hover:bg-white/15 hover:text-white hover:shadow-md hover:shadow-white/10 border-transparent hover:border-cyan-400/50'
+                      ? 'bg-gradient-to-r from-cyan-500/30 to-blue-500/30 text-white shadow-lg shadow-cyan-500/40 border-cyan-400 backdrop-blur-sm font-semibold'
+                      : 'text-gray-300 hover:bg-white/10 hover:text-white hover:shadow-md hover:shadow-white/10 border-transparent hover:border-cyan-400/50'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <item.icon size={20} className={isActive ? 'text-gray-900' : 'text-white'} />
-                    <span className={`font-medium ${isActive ? 'text-gray-900' : 'text-white'}`}>{item.label}</span>
+                    <item.icon size={20} className={isActive ? 'text-cyan-400' : 'text-gray-400'} />
+                    <span className={`font-medium ${isActive ? 'text-white' : 'text-gray-300'}`}>{item.label}</span>
                   </>
                 )}
               </NavLink>
@@ -138,7 +155,7 @@ export default function Navigation() {
             </div>
           </div>
         </div>
-      )}
+      </div>
     </nav>
   );
 }
